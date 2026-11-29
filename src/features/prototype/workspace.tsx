@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { CheckCircle2, FileText } from "lucide-react";
 import { ConfettiBurst, type ConfettiOrigin } from "@/components/confetti-burst";
 import { BackLink } from "@/components/back-link";
@@ -29,13 +29,53 @@ export function PersonPicker() {
   const { state, run } = usePrototype();
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const { pathname } = useLocation();
   const next = params.get("next");
+  const reviewAccess = next === "/app/bilans" || pathname === "/app/bilans";
   const audience = params.get("audience");
   const people =
     audience === "candidate" || audience === "employer"
-      ? state.people.filter((person) => person.role === audience)
+      ? state.people.filter(
+          (person) =>
+            person.role === audience &&
+            (next !== "/app/bilans" || person.id === "employer-brightlabs"),
+        )
       : state.people;
   const safeNext = next && /^\/(?!\/)/.test(next) && !next.startsWith("/auth") ? next : null;
+  if (reviewAccess) {
+    const employer = state.people.find((person) => person.id === "employer-brightlabs");
+    if (!employer) return <NotFound />;
+    return (
+      <section className="review-entry">
+        <div>
+          <p className="review-label">Panel pracodawcy / BrightLabs</p>
+          <h1>
+            Wróć do swojej <em>publikacji.</em>
+          </h1>
+          <p className="review-intro">
+            Przed kolejną rekrutacją sprawdź wynik poprzedniego ogłoszenia na stanowisko AI
+            Engineer.
+          </p>
+          <div className="review-profile">
+            <strong>{employer.name}</strong>
+            <span>{employer.headline}</span>
+          </div>
+          <button
+            className="review-action"
+            onClick={() => {
+              if (run({ type: "select_person", id: employer.id })) navigate("/app/bilans");
+            }}
+          >
+            Wejdź jako {employer.name} →
+          </button>
+        </div>
+        <figure>
+          <img src="/dla-firm/kartoteka.webp" alt="" />
+          <figcaption>AI Engineer · Wyszukiwarka dokumentów</figcaption>
+        </figure>
+      </section>
+    );
+  }
   return (
     <section className="prototype-section max-w-4xl">
       <h1>Wybierz osobę</h1>
@@ -55,7 +95,11 @@ export function PersonPicker() {
                   person.role === "candidate"
                     ? (safeNext ?? "/app")
                     : person.role === "employer"
-                      ? "/app/oferty"
+                      ? (safeNext ??
+                        (window.location.hash === "#/app/bilans" &&
+                        person.id === "employer-brightlabs"
+                          ? "/app/bilans"
+                          : "/app/oferty"))
                       : "/app/case",
                 );
               }}

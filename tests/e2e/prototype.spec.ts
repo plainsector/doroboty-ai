@@ -227,7 +227,7 @@ test("invalid import preserves state, valid import replaces state, reset asks fo
   ).toBe(null);
 });
 test("unreadable save stays untouched while the user works in memory", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#/");
   await page.evaluate((key) => localStorage.setItem(key, '{"version":999}'), STORAGE_KEY);
   await page.reload();
   await expect(page.getByRole("status")).toContainText("nie zostaną nadpisane");
@@ -305,7 +305,7 @@ test("core screens have no serious accessibility violations", async ({ page }) =
 
 test("public home and filters reflow at 320px with no external requests", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto("/");
+  await page.goto("/#/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Praca dla ludzi");
   await page.screenshot({ path: "artifacts/home-desktop.png", fullPage: true });
   await page.setViewportSize({ width: 320, height: 740 });
@@ -499,10 +499,10 @@ test("Poster People offer keeps desktop conditions/actions and places them befor
   await page.screenshot({ path: "artifacts/original-job-layout-mobile.png", fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await nav.getByRole("link", { name: "Dla firm", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Karolina Wiśniewska", exact: true }),
-  ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Anna Kowalska", exact: true })).toHaveCount(0);
+  await expect(page).toHaveURL(/\/dla-firm\/index\.html$/);
+  await page.getByRole("link", { name: "Sprawdź wynik swojej publikacji" }).click();
+  await expect(page.getByRole("button", { name: /Wejdź jako Karolina Wiśniewska/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Wejdź jako Anna Kowalska/ })).toHaveCount(0);
 });
 
 test("restored company and public navigation keep their structure across screen sizes", async ({

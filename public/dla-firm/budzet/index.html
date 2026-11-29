@@ -1,0 +1,157 @@
+﻿<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123b33" />
+    <title>DoRoboty.ai · Przed kolejną publikacją</title>
+    <meta
+      name="description"
+      content="Bilans poprzedniego ogłoszenia i notatka do rozmowy o kolejnej rekrutacji. Przykład pracodawcy Splot Operacje."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="strona.css" />
+    <script defer src="notatka.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <header>
+      <div class="bar shell">
+        <a class="logo" style="color: inherit" href="../index.html">DoRoboty<i>.ai</i></a
+        ><span class="account">Splot Operacje <span>· konto przykładowe</span></span>
+      </div>
+    </header>
+    <main id="tresc">
+      <section class="cover">
+        <div class="hero shell">
+          <div>
+            <p class="eyebrow">Przed kolejną publikacją</p>
+            <h1>Czy warto tu wrócić z&nbsp;kolejną rolą?</h1>
+            <p class="intro">
+              Zespół rozważa nową ofertę. Zobacz, ile rozmów przyniosła poprzednia, i przygotuj
+              argumenty do rozmowy o budżecie.
+            </p>
+            <a class="button light" href="#notatka">Przygotuj notatkę do decyzji</a>
+          </div>
+          <article class="receipt" aria-labelledby="report">
+            <p class="over">Bilans publikacji</p>
+            <h2 id="report">Wyszukiwarka dokumentów</h2>
+            <p class="meta">Build · Splot Operacje · czerwiec 2026</p>
+            <dl class="ledger">
+              <div>
+                <dt>Zgłoszenia</dt>
+                <dd>31</dd>
+              </div>
+              <div>
+                <dt>Odbyte pierwsze rozmowy</dt>
+                <dd>6</dd>
+              </div>
+              <div class="result">
+                <dt>Decyzje o kontynuacji</dt>
+                <dd>2</dd>
+              </div>
+            </dl>
+            <p class="footnote">Stan na 30 września 2026. Dalsze losy kandydatów są nieznane.</p>
+          </article>
+        </div>
+      </section>
+      <section class="story shell" aria-labelledby="odczyt">
+        <div>
+          <p class="eyebrow">Po pierwszej rozmowie</p>
+          <h2 id="odczyt">Co przesądziło o&nbsp;decyzji?</h2>
+          <p>
+            W dwóch zgłoszeniach wyniki dopasowania różnił jeden punkt. Dopiero rozmowa pozwoliła
+            zespołowi ustalić, za co każda osoba odpowiadała w swoim projekcie.
+          </p>
+        </div>
+        <div class="cases">
+          <article>
+            <span class="score">82 / 100</span>
+            <h3>Kuba <span>· kontynuacja</span></h3>
+            <p>
+              Odpowiadał za indeksowanie i testy. Na rozmowie omówił aktualizację indeksu i
+              sprawdzanie zmian. Zespół zdecydował o kontynuacji.
+            </p>
+          </article>
+          <article>
+            <span class="score">83 / 100</span>
+            <h3>Natalia <span>· zakończenie procesu</span></h3>
+            <p>
+              Pokazała demo i pracę z promptami. Za przetwarzanie danych odpowiadała inna osoba. W
+              tej roli zespół potrzebował kogoś z własnym doświadczeniem w tym zadaniu.
+            </p>
+          </article>
+          <details>
+            <summary>Jak czytać te wyniki?</summary>
+            <p>
+              To dwie z sześciu odbytych rozmów. Match Score ocenia zgodność tekstów ogłoszenia i
+              aplikacji. Przykłady pokazują, czego rekruterka dowiedziała się później o zakresie
+              pracy. Dane pochodzą z fikcyjnego przypadku kursowego.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="decision" id="notatka" tabindex="-1" aria-labelledby="note-heading">
+        <div class="shell layout">
+          <div>
+            <p class="eyebrow">Następna rekrutacja · Apply</p>
+            <h2 id="note-heading">Z czym pójdziesz po&nbsp;budżet?</h2>
+            <p>
+              Poprzedni pakiet został wykorzystany. Nowa rola dotyczy zastosowania AI w pracy.
+              Zespół rozważa też polecenia. Wybierz, co chcesz mu zaproponować.
+            </p>
+            <p class="caveat">
+              Wynik rekrutacji Build daje punkt odniesienia. Brakuje danych o skuteczności poleceń i
+              o wyniku nowej roli Apply.
+            </p>
+          </div>
+          <div class="worksheet">
+            <form id="note-form" hidden>
+              <fieldset>
+                <legend>Propozycja dla zespołu</legend>
+                <label
+                  ><input type="radio" name="wybor" value="Rozważyć płatną publikację" /><span
+                    >Rozważyć płatną publikację</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="wybor" value="Najpierw sprawdzić polecenia" /><span
+                    >Najpierw sprawdzić polecenia</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="wybor" value="Wstrzymać decyzję o wydatku" /><span
+                    >Wstrzymać decyzję o wydatku</span
+                  ></label
+                >
+              </fieldset>
+              <label for="argument" class="field-label"
+                >Co trzeba jeszcze ustalić? <small>(opcjonalnie)</small></label
+              >
+              <textarea
+                id="argument"
+                rows="3"
+                maxlength="1200"
+                placeholder="Np. czy mamy polecenia osób, które wdrożyły podobny proces?"
+              ></textarea>
+              <button type="submit" class="button" hidden>Pobierz notatkę (.txt)</button>
+              <p class="local" id="note-help">
+                Notatka zawiera bilans, ograniczenia danych i Twoją propozycję. Treść zostaje na tym
+                urządzeniu.
+              </p>
+              <p role="status" id="status"></p>
+            </form>
+            <p id="fallback">
+              Możesz <a href="bilans.txt">otworzyć sam bilans (.txt)</a>. Włącz JavaScript, jeśli
+              chcesz dołączyć własną propozycję.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="shell">
+      <a class="logo" style="color: inherit" href="../index.html">DoRoboty<i>.ai</i></a
+      ><span>Prototyp powrotu pracodawcy · fikcyjne dane AIPH 3</span>
+    </footer>
+  </body>
+</html>

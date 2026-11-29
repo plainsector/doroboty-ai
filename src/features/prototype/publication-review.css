@@ -1,0 +1,258 @@
+﻿@font-face {
+  font-family: PublicationSerif;
+  src: url("/dla-firm/GeistSerif-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+.publication-report {
+  background: #faf9f6;
+  color: #19243b;
+}
+.publication-report h2,
+.publication-total {
+  font-family: PublicationSerif, Georgia, serif;
+}
+.publication-report h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+.publication-outcome {
+  background: #243fa7;
+  color: white;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 14px;
+}
+.publication-total {
+  display: block;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.1;
+  font-weight: 400;
+}
+.publication-total small {
+  font-size: 0.48em;
+}
+.publication-dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.4rem;
+  max-width: 24rem;
+  margin: 1rem 0;
+}
+.publication-dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #8093d7;
+}
+.publication-dots i:nth-child(-n + 6) {
+  background: white;
+}
+.publication-dots i:nth-child(-n + 2) {
+  background: #ffd7bb;
+}
+@font-face {
+  font-family: ReviewGeist;
+  src: url("/dla-firm/Geist.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.review-shell {
+  min-height: 100dvh;
+  background: #faf9f6;
+  color: #19243b;
+  font:
+    1rem/1.52 ReviewGeist,
+    Arial,
+    sans-serif;
+  padding-inline: clamp(1.15rem, 5vw, 5rem);
+}
+.review-shell > header,
+.review-shell > main,
+.review-shell > footer {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.review-mast,
+.review-mast nav,
+.review-brand {
+  display: flex;
+  align-items: center;
+}
+.review-mast {
+  min-height: 4.8rem;
+  justify-content: space-between;
+  border-bottom: 1px solid #c9cbd0;
+  gap: 1rem;
+}
+.review-mast nav {
+  gap: clamp(0.7rem, 3vw, 2rem);
+  font-size: 0.95rem;
+}
+.review-mast a {
+  color: inherit;
+  text-decoration: none;
+}
+.review-brand {
+  font-size: 1.65rem;
+  font-weight: 715;
+  letter-spacing: -0.085em;
+}
+.review-brand span,
+.review-entry em {
+  color: #304bc6;
+}
+.review-brand i {
+  width: 1.35rem;
+  height: 1.32rem;
+  transform: skewY(-10deg);
+  margin-right: 0.62rem;
+  background: repeating-linear-gradient(0deg, #293cc4 0 4px, transparent 4px 7px);
+}
+.review-shell main {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  outline: none;
+}
+.review-shell footer {
+  border-top: 1px solid #c9cbd0;
+  padding-block: 1rem;
+  color: #505a69;
+  font-size: 0.83rem;
+}
+.review-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.review-entry {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+}
+.review-shell h1,
+.review-shell h2,
+.review-shell legend,
+.review-shell h3 {
+  font-family: PublicationSerif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.review-shell h1 {
+  font-size: clamp(3rem, 6vw, 5.7rem);
+  line-height: 1.02;
+  margin: 0.2em 0;
+}
+.review-shell h2,
+.review-shell legend,
+.review-shell h3 {
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.14;
+}
+.review-entry em {
+  display: block;
+}
+.review-intro,
+.publication-report > p:not(.review-label) {
+  max-width: 65ch;
+  font-size: 1.1rem;
+}
+.review-profile {
+  display: grid;
+  padding: 1rem 0;
+  border-top: 1px solid #c9cbd0;
+  margin-top: 1.5rem;
+}
+.review-profile span {
+  color: #505a69;
+}
+.review-action,
+.review-shell form button,
+.review-shell a[href*="ogloszenie.html"] {
+  display: inline-flex;
+  background: #304bc6;
+  color: white;
+  border-radius: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  height: auto;
+  font:
+    600 1rem ReviewGeist,
+    Arial;
+  cursor: pointer;
+}
+.review-entry figure {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #ffd7bb;
+}
+.review-entry img {
+  width: 100%;
+  display: block;
+}
+.review-entry figcaption {
+  padding: 1rem 1.3rem;
+  color: #19243b;
+}
+.review-results {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+}
+.review-results aside {
+  background: #efede6;
+  border-radius: 14px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+.review-results h2 {
+  margin: 0.45rem 0 1rem;
+}
+.review-results dl div {
+  border-top: 1px solid #c9cbd0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+}
+.review-results dd {
+  font-weight: 700;
+}
+.publication-report form,
+.publication-report section[aria-live] {
+  border-top: 1px solid #c9cbd0;
+  padding-top: 1.5rem;
+}
+.review-shell form fieldset label {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #a8afbc;
+  border-radius: 0.5rem;
+  margin: 0.3rem 0.5rem 0.3rem 0;
+  cursor: pointer;
+}
+.review-shell form label:has(input:checked) {
+  background: #e5eafa;
+  border-color: #304bc6;
+}
+.review-shell input {
+  accent-color: #304bc6;
+}
+.review-shell textarea {
+  background: white;
+  color: #19243b;
+  margin-top: 0.4rem;
+}
+.review-shell :focus-visible {
+  outline: 3px solid #a12e09;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .review-entry,
+  .review-results {
+    grid-template-columns: 1fr;
+  }
+  .review-entry figure {
+    max-width: 30rem;
+  }
+  .review-shell form fieldset label {
+    display: flex;
+  }
+  .review-mast nav {
+    font-size: 0.85rem;
+  }
+}

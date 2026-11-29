@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -33,6 +33,15 @@ export function EmployerJobs() {
         Moje oferty
       </PageTitle>
       <div className="space-y-4">
+        {person.id === "employer-brightlabs" && (
+          <article className="prototype-panel space-y-3">
+            <p className="record-caption">Poprzednia publikacja · Scenariusz demonstracyjny</p>
+            <h2 className="text-xl">AI Engineer</h2>
+            <Link to="/app/bilans" className={buttonVariants({ variant: "outline" })}>
+              Otwórz bilans publikacji
+            </Link>
+          </article>
+        )}
         {jobs.length ? (
           jobs.map((job) => (
             <article key={job.id} className="prototype-panel">
@@ -71,10 +80,22 @@ export function EmployerJobEditor() {
   const person = currentPerson(state)!;
   const navigate = useNavigate();
   const existing = state.jobs.find((x) => x.id === id && x.companyId === person.companyId);
-  const [title, setTitle] = useState(existing?.title ?? "");
+  const [params] = useSearchParams();
+  const [draft] = useState(() => {
+    if (id !== "nowa" || params.get("szkic") !== "1") return null;
+    try {
+      const value = JSON.parse(localStorage.getItem("doroboty.employer.publication.v1") ?? "null");
+      if (typeof value?.job === "string" && typeof value?.project === "string")
+        return { title: value.job.slice(0, 200), project: value.project.slice(0, 2000) };
+    } catch {
+      /* Storage can be unavailable. */
+    }
+    return null;
+  });
+  const [title, setTitle] = useState(existing?.title ?? draft?.title ?? "");
   const [summary, setSummary] = useState(existing?.summary ?? "");
   const [description, setDescription] = useState(existing?.description ?? "");
-  const [source, setSource] = useState(existing?.sourceBrief ?? "");
+  const [source, setSource] = useState(existing?.sourceBrief ?? draft?.project ?? "");
   const [generated, setGenerated] = useState(existing?.generatedDescription ?? "");
   const [approved, setApproved] = useState(false);
   const [error, setError] = useState("");

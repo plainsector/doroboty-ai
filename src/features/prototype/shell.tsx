@@ -22,7 +22,6 @@ import { cn } from "@/lib/utils";
 const navigation = [
   { to: "/oferty", label: "Oferty" },
   { to: "/metodologia", label: "Metodologia" },
-  { to: "/auth/sign-in?audience=employer&next=/app/oferty", label: "Dla firm" },
 ];
 
 export function Notice({ children }: { children: ReactNode }) {
@@ -69,7 +68,10 @@ const employerNav = [
 export function Shell() {
   const { state, issue, error, clearError } = usePrototype();
   const person = currentPerson(state);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const reviewAccess =
+    pathname === "/app/bilans" ||
+    (pathname === "/auth/sign-in" && new URLSearchParams(search).get("next") === "/app/bilans");
   const workspace = pathname.startsWith("/app") && person;
   const [menuAt, setMenuAt] = useState<string | null>(null);
   const main = useRef<HTMLElement>(null);
@@ -110,6 +112,35 @@ export function Shell() {
       </div>
     </>
   );
+  if (reviewAccess)
+    return (
+      <div className="review-shell">
+        <a
+          href="#main"
+          className="skip-link"
+          onClick={(e) => {
+            e.preventDefault();
+            main.current?.focus();
+          }}
+        >
+          Przejdź do treści
+        </a>
+        <header className="review-mast">
+          <a href="/dla-firm/index.html" className="review-brand">
+            <i aria-hidden="true" />
+            DoRoboty<span>.ai</span>
+          </a>
+          <nav aria-label="Panel pracodawcy">
+            <a href="/dla-firm/index.html">Dla firm</a>
+            <Link to="/app/oferty">Moje oferty</Link>
+          </nav>
+        </header>
+        <main id="main" ref={main} tabIndex={-1}>
+          {content}
+        </main>
+        <footer>DoRoboty.ai · Panel pracodawcy · Dane demonstracyjne</footer>
+      </div>
+    );
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <a
@@ -215,6 +246,9 @@ export function Shell() {
                 <span>DoRoboty.ai</span>
               </Link>
               <nav aria-label="Główna nawigacja" className="flex items-center gap-2 sm:gap-5">
+                <a href="/dla-firm/index.html" className="text-sm font-medium">
+                  Dla firm
+                </a>
                 {navigation.map((item) => (
                   <Link
                     key={item.to}

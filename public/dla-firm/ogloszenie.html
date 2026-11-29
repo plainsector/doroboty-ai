@@ -1,0 +1,139 @@
+﻿<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twój szkic i koszt publikacji · DoRoboty.ai</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="landing.css" />
+    <script defer src="warianty.js"></script>
+    <script defer src="szkic.js"></script>
+  </head>
+  <body>
+    <header class="wrap mast">
+      <a class="brand" href="index.html"><i aria-hidden="true"></i>DoRoboty<span>.ai</span></a
+      ><a href="index.html#formaty">Wróć do cennika</a>
+    </header>
+    <main class="wrap order">
+      <p class="label">Dla pracodawcy</p>
+      <h1>Twoja publikacja</h1>
+      <p class="intro">
+        Opisz pierwsze zadanie na tym stanowisku. Przygotujesz szkic i zobaczysz koszt wybranego
+        wariantu.
+      </p>
+      <p role="status" id="saved-state"></p>
+      <div id="work" hidden>
+        <form id="draft" class="order-grid">
+          <div>
+            <label for="company">Nazwa firmy</label
+            ><input
+              id="company"
+              name="company"
+              required
+              maxlength="100"
+              autocomplete="organization"
+              placeholder="Nazwa organizacji"
+            />
+            <label for="job">Nazwa stanowiska</label
+            ><input id="job" name="job" required maxlength="100" placeholder="Np. inżynierka AI" />
+            <label for="kind">Rodzaj pracy</label
+            ><select id="kind" name="kind">
+              <option>Build — budowanie narzędzi</option>
+              <option>Apply — zastosowanie AI w pracy</option>
+              <option>Lead — prowadzenie wdrożeń</option>
+            </select>
+            <p>
+              <a href="proba-redaktora.html" target="_blank" rel="noopener"
+                >Otwórz redaktor ogłoszenia w nowej karcie</a
+              >
+            </p>
+            <label for="project">Co ta osoba zrobi jako pierwsze?</label
+            ><textarea
+              id="project"
+              name="project"
+              required
+              maxlength="2000"
+              rows="4"
+              placeholder="Np. połączy wyszukiwarkę z bazą wiedzy i sprawdzi trafność odpowiedzi."
+            ></textarea>
+            <p id="form-error" role="alert"></p>
+            <button class="button" type="submit">Sprawdź podsumowanie</button>
+            <button class="plain" id="save" type="button">Zapisz szkic na urządzeniu</button>
+          </div>
+          <aside class="basket">
+            <p class="label">Twój wybór</p>
+            <label for="plan">Format publikacji</label
+            ><select id="plan" name="plan">
+              <option value="jedno">Pojedyncze ogłoszenie</option>
+              <option value="dwa">Dwa pojedyncze ogłoszenia</option>
+              <option value="pakiet">Pakiet 3 ogłoszeń</option>
+              <option value="limit">No Limit</option>
+              <option value="pula">Posiadana pula</option>
+            </select>
+            <p class="basket-price" id="cost"></p>
+            <p id="terms"></p>
+            <small
+              >Wersja demonstracyjna. Możesz przygotować szkic i pobrać podsumowanie. Zamówienie
+              staje się możliwe po uruchomieniu sprzedaży.</small
+            >
+            <details class="prior" id="bilans">
+              <summary id="bilans-tytul">Bilans poprzedniej publikacji</summary>
+              <p id="new-budget"></p>
+              <p>
+                Weź koszt i wynik tej samej publikacji. Przy pakiecie wpisz kwotę przypisaną do
+                jednego wykorzystanego ogłoszenia.
+              </p>
+              <label for="priorCost">Koszt poprzedniej publikacji netto (zł)</label
+              ><input
+                id="priorCost"
+                type="number"
+                min="0.01"
+                step="0.01"
+                max="100000000"
+                inputmode="decimal"
+              /><label for="priorTalks">Liczba odbytych pierwszych rozmów</label
+              ><input
+                id="priorTalks"
+                type="number"
+                min="0"
+                max="100000"
+                step="1"
+                inputmode="numeric"
+              /><label for="priorCount"
+                >Liczba osób, które przeszły dalej po pierwszej rozmowie</label
+              ><input
+                id="priorCount"
+                type="number"
+                min="0"
+                max="100000"
+                step="1"
+                inputmode="numeric"
+              />
+              <p id="priorResult" aria-live="polite"></p>
+            </details>
+          </aside>
+        </form>
+        <section class="review" id="review" hidden>
+          <p class="label">Podsumowanie wyboru</p>
+          <h2 tabindex="-1" id="job-summary"></h2>
+          <p id="company-summary"></p>
+          <dl id="summary"></dl>
+          <a
+            class="button"
+            href="/#/auth/sign-in?audience=employer&amp;next=/app/oferty/nowa%3Fszkic%3D1"
+            >Otwórz szkic w panelu firmy</a
+          >
+          <button id="download" class="button" type="button">Pobierz podsumowanie</button>
+          <button id="edit" class="plain" type="button">Wróć do edycji</button>
+          <p id="download-status" role="status"></p>
+        </section>
+      </div>
+      <noscript
+        ><p>
+          Edytor szkicu wymaga JavaScript.
+          <a href="index.html#formaty">Zobacz ceny i warunki publikacji.</a>
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>

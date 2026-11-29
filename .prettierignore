@@ -7,3 +7,6 @@ artifacts
 
 # Preserve the versioned reference byte-for-byte; checked by its own scripts.
 docs/design-system/agent-kit/
+
+# Generated offline report with embedded state and audit history.
+docs/production-readiness.html

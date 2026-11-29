@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route, Navigate } from "react-router";
+﻿import { HashRouter, Routes, Route, Navigate } from "react-router";
 import { PrototypeProvider } from "./store";
 import { Shell, NotFound } from "./shell";
 import HomePage from "./home";
@@ -17,10 +17,19 @@ import {
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import { PublicationReview } from "./publication-review";
 function AppRoutes() {
   return (
     <Routes>
       <Route element={<Shell />}>
+        <Route
+          path="app/bilans"
+          element={
+            <RequireRole role="employer">
+              <PublicationReview />
+            </RequireRole>
+          }
+        />
         <Route index element={<HomePage />} />
         <Route path="oferty" element={<JobsPage />} />
         <Route path="oferty/:slug" element={<JobPage />} />

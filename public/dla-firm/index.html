@@ -1,0 +1,232 @@
+﻿<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DoRoboty.ai — ogłoszenia rekrutacyjne dla firm</title>
+    <meta
+      name="description"
+      content="Rekrutuj osoby, które budują i wdrażają AI w Polsce. Porównaj formaty publikacji, poznaj koszt i przygotuj ogłoszenie o pracy."
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="landing.css" />
+    <script defer src="warianty.js"></script>
+    <script defer src="przyklady.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <header class="wrap mast">
+      <a class="brand" aria-label="DoRoboty.ai — początek" href="index.html"
+        ><i aria-hidden="true"></i>DoRoboty<span>.ai</span></a
+      >
+      <nav aria-label="Nawigacja główna">
+        <a href="/#/oferty">Oferty pracy</a><a href="/#/app/oferty">Panel pracodawcy</a
+        ><a href="#formaty">Cennik</a
+        ><a class="nav-resume" href="ogloszenie.html?resume=1">Wróć do szkicu</a>
+      </nav>
+    </header>
+    <main id="tresc">
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="pitch">
+          <p class="label">Portal pracy AI dla firm</p>
+          <h1 id="headline">Znajdź ludzi<br /><em>do pracy z AI.</em></h1>
+          <p class="intro">
+            Szukasz kogoś, kto zbuduje narzędzie, zmieni proces albo poprowadzi wdrożenie? Pokaż
+            swój projekt osobom, które szukają takiej pracy w Polsce.
+          </p>
+          <a class="button cta" href="#formaty">Wybierz publikację</a>
+          <p class="pricehint">Ogłoszenie na 30 dni · <strong>1 620 zł netto</strong></p>
+        </div>
+        <figure class="showcase">
+          <div class="photograph">
+            <img src="kartoteka.webp" alt="" width="1152" height="768" fetchpriority="high" />
+            <div class="typed" aria-hidden="true">
+              <small>Przykładowa rola</small><b id="card-title">Inżynier AI</b>
+            </div>
+          </div>
+          <figcaption>
+            <div class="card-top">
+              <span class="label">Kategorie ofert</span>
+              <div class="switch" hidden role="group" aria-label="Przykłady ról">
+                <button type="button" data-role="Build" aria-pressed="true">Build</button
+                ><button type="button" data-role="Apply" aria-pressed="false">Apply</button
+                ><button type="button" data-role="Lead" aria-pressed="false">Lead</button>
+              </div>
+            </div>
+            <noscript
+              ><p>
+                Build · budowanie narzędzi. Apply · stosowanie AI. Lead · prowadzenie wdrożeń.
+              </p></noscript
+            >
+            <p id="example" aria-live="polite">
+              <strong>Inżynier AI.</strong> Zbuduje wyszukiwarkę, która pomoże zespołowi znaleźć
+              odpowiedzi w dokumentach firmy.
+            </p>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="proof" id="wynik-publikacji" aria-labelledby="proof-title">
+        <div class="wrap proof-grid">
+          <div class="proof-story">
+            <p class="label">Jedna publikacja · Build</p>
+            <h2 id="proof-title">Co wydarzyło się po publikacji?</h2>
+            <p>
+              Firma szukała osoby do budowy wyszukiwarki dokumentów. Po pierwszych rozmowach zespół
+              zdecydował, z kim chce pójść dalej.
+            </p>
+            <p><a href="budzet/index.html">Zobacz przykład uzasadnienia budżetu</a></p>
+            <p class="proof-reach">
+              <strong>12 000</strong> aktywnych kandydatów na portalu w maju 2026 r.
+            </p>
+          </div>
+          <div class="results-panel">
+            <div class="results-heading">
+              <p>Bilans ogłoszenia</p>
+              <button type="button" id="results-replay" hidden>
+                <span aria-hidden="true">↻</span> Powtórz animację
+              </button>
+            </div>
+            <ol class="result-list" aria-label="Wynik jednej rekrutacji">
+              <li><strong>31</strong><span>zgłoszeń na ogłoszenie</span></li>
+              <li><strong>6</strong><span>pierwszych rozmów</span></li>
+              <li><strong>2</strong><span>osoby wybrane do kolejnego etapu</span></li>
+            </ol>
+            <small>Dane kursowe · czerwiec 2026. Brak danych o zatrudnieniu.</small>
+            <a class="proof-link" href="/#/auth/sign-in?audience=employer&amp;next=/app/bilans"
+              >Sprawdź wynik swojej publikacji <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="formaty" class="wrap plans" tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="label">Oferta dla pracodawców</p>
+            <h2>Ile ról chcesz otworzyć?</h2>
+          </div>
+          <p>Ceny netto · propozycja dla projektu kursowego</p>
+        </div>
+        <div id="plan-builder" hidden>
+          <div class="quote-layout">
+            <div class="needs">
+              <fieldset class="volume">
+                <legend>Liczba planowanych ról</legend>
+                <div class="volume-switch">
+                  <span class="volume-marker" aria-hidden="true"></span>
+                  <label
+                    ><input type="radio" name="volume" value="jedno" checked /><span
+                      >1 rola</span
+                    ></label
+                  >
+                  <label><input type="radio" name="volume" value="dwa" /><span>2 role</span></label>
+                  <label
+                    ><input type="radio" name="volume" value="pakiet" /><span>3 role</span></label
+                  >
+                </div>
+              </fieldset>
+            </div>
+            <div class="quote-card">
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="quote-name"></h3>
+                <p class="quote-cost" id="quote-cost"></p>
+                <p id="quote-why"></p>
+              </div>
+              <a class="quote-link" id="quote-action" href="ogloszenie.html?plan=jedno"
+                >Przygotuj szkic ogłoszenia</a
+              >
+            </div>
+            <div class="other-options">
+              <p class="other-plan">
+                Prowadzisz stały nabór?
+                <a href="ogloszenie.html?plan=limit">Przygotuj zapytanie o No Limit</a>
+              </p>
+              <div class="owned">
+                <strong>Masz jeszcze publikacje w pakiecie?</strong>
+                <p>Jeśli dostęp jest ważny, wykorzystaj opłaconą pulę.</p>
+                <a href="ogloszenie.html?plan=pula">Przygotuj szkic w ramach pakietu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cards" id="static-plans">
+          <article>
+            <p class="plan-for">Jedna rekrutacja</p>
+            <h3>Ogłoszenie</h3>
+            <p class="amount">1 620 <small>zł netto</small></p>
+            <p>
+              Jedna oferta pracy widoczna przez 30 dni. Zacznij od roli, na którą masz już budżet.
+            </p>
+            <a class="plan-link" href="ogloszenie.html?plan=jedno">Wybieram ogłoszenie</a>
+          </article>
+          <article class="accent">
+            <p class="plan-for">Trzy rekrutacje</p>
+            <h3>Pakiet 3 ogłoszeń</h3>
+            <p class="amount">3 630 <small>zł netto</small></p>
+            <p>
+              1 210 zł za publikację przy wykorzystaniu trzech. Łącznie oszczędzasz 1 230 zł
+              względem trzech osobnych ogłoszeń.
+            </p>
+            <a class="plan-link" href="ogloszenie.html?plan=pakiet">Wybieram pakiet</a>
+          </article>
+          <article>
+            <p class="plan-for">Stały nabór</p>
+            <h3>No Limit</h3>
+            <p class="amount custom">Wycena indywidualna</p>
+            <p>
+              Publikuj bez limitu ogłoszeń przez uzgodniony okres. Przygotuj zakres rekrutacji do
+              wyceny.
+            </p>
+            <a class="plan-link" href="ogloszenie.html?plan=limit">Przygotuj zapytanie</a>
+          </article>
+        </div>
+        <section class="renewal" id="powrot" aria-labelledby="renewal-title">
+          <div>
+            <p class="label">Dla powracających pracodawców</p>
+            <h3 id="renewal-title">Czy kolejna publikacja się opłaca?</h3>
+            <p>
+              Zestaw cenę wybranego wariantu z kosztem poprzedniej oferty i liczbą osób, które
+              przeszły dalej po rozmowie.
+            </p>
+          </div>
+          <a
+            class="button renewal-link"
+            id="compare-action"
+            data-compare
+            href="ogloszenie.html?porownaj=1#bilans-tytul"
+            >Porównaj z poprzednią publikacją</a
+          >
+        </section>
+        <div class="answers">
+          <details class="fallback-question">
+            <summary>Planujemy dwie oferty. Co wychodzi taniej?</summary>
+            <p>
+              Dwie osobne publikacje kosztują łącznie 3 240 zł netto. To o 390 zł mniej niż pakiet.
+              Pakiet opłaca się przy wykorzystaniu trzeciego ogłoszenia.
+            </p>
+          </details>
+          <details class="fallback-question">
+            <summary>Mamy już pakiet. Jak podejść do kolejnej roli?</summary>
+            <p>
+              Sprawdź pozostałe publikacje i okres ważności w swoim koncie. Jeśli masz aktywne
+              uprawnienie, kolejne ogłoszenie możesz opublikować w jego ramach.
+              <a href="ogloszenie.html?plan=pula">Przygotuj szkic do posiadanej puli.</a>
+            </p>
+          </details>
+          <details>
+            <summary>Jak uzasadnić kolejny wydatek przed zespołem?</summary>
+            <p>
+              W szkicu możesz wpisać koszt poprzedniej publikacji i liczbę osób, z którymi firma
+              przeszła dalej po pierwszej rozmowie. Pobierzesz podsumowanie z własnym wynikiem i
+              ceną kolejnego wariantu.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span class="brand">DoRoboty<span>.ai</span></span
+      ><small>Prototyp kursowy · AI Product Heroes</small>
+    </footer>
+  </body>
+</html>

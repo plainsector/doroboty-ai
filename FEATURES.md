@@ -88,3 +88,7 @@ Stable IDs are retained, including explicit removed entries. The legacy duplicat
 ## Current implementation limits
 
 No real login, email, binary upload, production CVs, provider AI, confidential roles, backend, collaboration across devices, cloud analytics or live experiment measurement. A static URL shares code, not local state; exported JSON contains the entire scenario. Human testing, publishing, CI results and course approval must be verified separately.
+
+Employer publication review (BrightLabs): the offer list opens a synthetic previous campaign and compares channel choices before and after revealing interview outcomes. Decisions last for the current view.
+
+The employer landing at /dla-firm/index.html opens from the root URL and Dla firm navigation. Its publication formats, animated results, budget note and local draft connect to the employer review and offer editor. Candidate listings remain at /#/oferty.
